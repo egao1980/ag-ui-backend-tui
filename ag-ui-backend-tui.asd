@@ -1,7 +1,7 @@
 (defsystem "ag-ui-backend-tui"
   :version "0.1.1"
   :description "AG-UI transcript reducer + optional tuition TUI (events only, no agent core)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("ag-ui-protocol"
                "ag-ui-protocol/client"
@@ -20,7 +20,7 @@
 (defsystem "ag-ui-backend-tui/tuition"
   :version "0.1.0"
   :description "Tuition TEA paint for ag-ui-backend-tui (optional; not in default test-op)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("ag-ui-backend-tui" "tuition")
   :serial t
@@ -31,7 +31,7 @@
 (defsystem "ag-ui-backend-tui/demo"
   :version "0.2.0"
   :description "Interactive AG-UI TUI demo (ai-agent → encoder → tuition)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("ag-ui-backend-tui"
                "ag-ui-backend-tui/tuition"
