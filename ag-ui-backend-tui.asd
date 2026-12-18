@@ -1,9 +1,9 @@
 (defsystem "ag-ui-backend-tui"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "AG-UI transcript reducer + optional tuition TUI (events only, no agent core)"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("ag-ui-protocol"
+  :depends-on ((:version "ag-ui-protocol" "0.6.0")
                "ag-ui-protocol/client"
                "event-protocol"
                "event-backend-libuv"
