@@ -184,3 +184,25 @@
     (ok (equal "step-1" (transcript-step tr)))
     (apply-ag-ui-event tr (ag-ui:make-step-finished-event :step-name "step-1"))
     (ok (null (transcript-step tr)))))
+
+(deftest interrupt-without-optional-fields-renders
+  (let ((tr (%fold
+             (ag-ui:make-run-started-event :thread-id "t" :run-id "r")
+             (ag-ui:make-run-interrupted-event
+              :thread-id "t" :run-id "r"
+              :interrupts (list (ag-ui:make-interrupt :id "int-2"
+                                                      :reason "input"))))))
+    (ok (search "? input" (render-transcript tr)))
+    (ng (search "[" (render-transcript tr)))))
+
+(deftest src-uses-only-ag-ui-exports
+  ;; #8: no ag-ui-protocol internals (ag-ui::, ag-ui-protocol::) in src/.
+  (let ((files (directory (merge-pathnames
+                           (make-pathname :directory '(:relative "src")
+                                          :name :wild :type "lisp")
+                           (asdf:system-source-directory "ag-ui-backend-tui")))))
+    (ok files "src/*.lisp found")
+    (dolist (file files)
+      (let ((text (string-downcase (uiop:read-file-string file))))
+        (ng (or (search "ag-ui::" text) (search "ag-ui-protocol::" text))
+            (file-namestring file))))))
