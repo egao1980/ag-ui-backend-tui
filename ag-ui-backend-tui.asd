@@ -49,7 +49,7 @@
   :in-order-to ((test-op (test-op "ag-ui-backend-tui/demo/tests"))))
 
 (defsystem "ag-ui-backend-tui/tests"
-  :depends-on ("ag-ui-backend-tui" "rove")
+  :depends-on ("ag-ui-backend-tui" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
@@ -59,7 +59,7 @@
                (error "tests failed for ~A" (component-name c)))))
 
 (defsystem "ag-ui-backend-tui/demo/tests"
-  :depends-on ("ag-ui-backend-tui/demo" "rove")
+  :depends-on ("ag-ui-backend-tui/demo" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "demo-package")
